@@ -1,6 +1,6 @@
 {
   "name": "@mcp-code-analysis/shared-config",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Configuration management system for MCP Code Analysis & Quality Server",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -41,7 +41,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cbunting99/mcp-code-analysis-server.git",
+    "url": "git+https://github.com/cbunting99/mcp-code-analysis-server.git",
     "directory": "packages/shared-config"
   }
 }

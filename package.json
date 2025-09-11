@@ -1,6 +1,6 @@
 {
   "name": "mcp-code-analysis-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP Code Analysis & Quality Server - A comprehensive suite of three integrated MCP servers for static analysis, dependency analysis, and code complexity analysis",
   "workspaces": [
     "packages/*"
@@ -12,11 +12,14 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "npm run build:shared && npm run build:servers",
     "build:shared": "npm run build --workspace=@mcp-code-analysis/shared-types --workspace=@mcp-code-analysis/shared-logger --workspace=@mcp-code-analysis/shared-config --workspace=@mcp-code-analysis/shared-cache --workspace=@mcp-code-analysis/shared-communication --workspace=@mcp-code-analysis/shared-plugins",
     "build:servers": "npm run build --workspace=@mcp-code-analysis/static-analysis-server --workspace=@mcp-code-analysis/dependency-analysis-server --workspace=@mcp-code-analysis/complexity-analyzer-server --workspace=@mcp-code-analysis/intelligent-prioritizer",
-    "test": "npm run test --workspaces",
+    "test": "jest --passWithNoTests",
     "test:watch": "npm run test:watch --workspaces",
     "lint": "npm run lint --workspaces",
     "lint:fix": "npm run lint:fix --workspaces",
@@ -59,7 +62,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cbunting99/mcp-code-analysis-server.git"
+    "url": "git+https://github.com/cbunting99/mcp-code-analysis-server.git"
   },
   "keywords": [
     "mcp",

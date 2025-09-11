@@ -1,6 +1,6 @@
 {
   "name": "@mcp-code-analysis/static-analysis-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP Static Analysis Server - Multi-language static code analysis with ESLint, Pylint, SpotBugs, and more",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -65,7 +65,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cbunting99/mcp-code-analysis-server.git",
+    "url": "git+https://github.com/cbunting99/mcp-code-analysis-server.git",
     "directory": "packages/static-analysis-server"
   }
 }

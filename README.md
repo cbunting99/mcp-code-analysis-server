@@ -253,69 +253,6 @@ docker run mcp-code-analysis/dependency-analysis-server
 docker run mcp-code-analysis/complexity-analyzer-server
 ```
 
-## Release Process
-
-### Automated Release Scripts
-
-This project includes automated release scripts for both Unix/Linux and Windows environments:
-
-#### For Unix/Linux/macOS:
-```bash
-# Full release (build, test, publish)
-./release.sh
-
-# Dry run (test without publishing)
-./release.sh --dry-run
-
-# Skip tests
-./release.sh --skip-tests
-```
-
-#### For Windows (PowerShell):
-```powershell
-# Full release (build, test, publish)
-.\release.ps1
-
-# Dry run (test without publishing)
-.\release.ps1 -DryRun
-
-# Skip tests
-.\release.ps1 -SkipTests
-```
-
-#### Using npm scripts:
-```bash
-# Unix/Linux release
-npm run release:powershell
-
-# Windows PowerShell release
-npm run release:powershell
-
-# Dry run
-npm run release:dry-run
-```
-
-### Release Checklist
-
-Before running the release script, ensure:
-
-1. ✅ All tests pass (`npm test`)
-2. ✅ Build succeeds (`npm run build`)
-3. ✅ Linting passes (`npm run lint`)
-4. ✅ Authenticated with npm (`npm login`)
-5. ✅ Version updated in `package.json`
-6. ✅ Changelog updated (`CHANGELOG.md`)
-7. ✅ Documentation updated (`README.md`)
-
-### Post-Release Steps
-
-After successful release:
-
-1. Create Git tag: `git tag v1.0.1 && git push origin v1.0.1`
-2. Create GitHub release with changelog
-3. Update any dependent documentation
-4. Announce the release
-
 ## Release Notes
 
 ### Version 1.0.1 (2025-09-10)

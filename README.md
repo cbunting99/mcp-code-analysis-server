@@ -167,17 +167,17 @@ npm run clean
 ```
 mcp-code-analysis-server/
 ├── packages/
-│   ├── static-analysis-server/          # Static code analysis
+│   ├── static-analysis-server/          # Static code analysis MCP server
 │   │   ├── src/
 │   │   ├── dist/
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   ├── dependency-analysis-server/      # Dependency analysis
+│   ├── dependency-analysis-server/      # Dependency analysis MCP server
 │   │   ├── src/
 │   │   ├── dist/
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   ├── complexity-analyzer-server/      # Complexity analysis
+│   ├── complexity-analyzer-server/      # Complexity analysis MCP server
 │   │   ├── src/
 │   │   ├── dist/
 │   │   ├── package.json
@@ -187,12 +187,55 @@ mcp-code-analysis-server/
 │   │   ├── dist/
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   ├── shared-*/                        # Shared utilities
-│   └── *-analysis/                      # Analysis components
+│   ├── combined-reporting/              # Combined analysis reporting
+│   │   └── src/
+│   ├── context-aware-analysis/          # Context-aware analysis engine
+│   │   └── src/
+│   ├── knowledge-base/                  # Knowledge base service
+│   │   └── src/
+│   ├── progressive-disclosure/          # Progressive disclosure service
+│   │   └── src/
+│   ├── quality-dashboard/               # Quality dashboard service
+│   │   └── src/
+│   ├── team-preference-learning/        # Team preference learning
+│   │   └── src/
+│   ├── shared-cache/                    # Shared caching utilities
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── shared-communication/            # Shared communication utilities
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── shared-config/                   # Shared configuration utilities
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── shared-logger/                   # Shared logging utilities
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── shared-plugins/                  # Shared plugin system
+│   │   ├── src/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   └── shared-types/                    # Shared type definitions
+│       ├── src/
+│       ├── package.json
+│       └── tsconfig.json
 ├── docker/                              # Docker configurations
+│   ├── complexity-analyzer.Dockerfile
+│   ├── dependency-analysis.Dockerfile
+│   └── static-analysis.Dockerfile
+├── docker-compose.yml
 ├── jest.config.js                       # Test configuration
 ├── tsconfig.json                        # TypeScript configuration
-└── package.json                         # Workspace configuration
+├── package.json                         # Workspace configuration
+├── mcp.json                             # MCP configuration
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+└── mcp_instructions.md
 ```
 
 ### Architecture
@@ -203,53 +246,6 @@ The project uses a monorepo structure with shared packages:
 - **Server Packages**: Individual MCP servers with specific functionality
 - **Library Packages**: Reusable libraries (e.g., intelligent-prioritizer)
 - **Analysis Packages**: Specialized analysis components
-│   │   └── src/
-│   ├── intelligent-prioritizer/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── knowledge-base/
-│   │   └── src/
-│   ├── progressive-disclosure/
-│   │   └── src/
-│   ├── quality-dashboard/
-│   │   └── src/
-│   ├── shared-cache/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── shared-communication/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── shared-config/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── shared-logger/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── shared-plugins/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   ├── shared-types/
-│   │   ├── src/
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   └── team-preference-learning/
-│       └── src/
-├── docker/
-│   ├── complexity-analyzer.Dockerfile
-│   ├── dependency-analysis.Dockerfile
-│   └── static-analysis.Dockerfile
-├── docker-compose.yml
-├── .gitignore
-├── package.json
-├── tsconfig.json
-├── mcp.json
-└── README.md
 ```
 
 ## Development

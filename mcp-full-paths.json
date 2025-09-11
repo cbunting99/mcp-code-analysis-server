@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "static-analysis-server": {
+      "command": "node",
+      "args": ["c:/mcpservers/mcp-code-analysis-server/packages/static-analysis-server/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "dependency-analysis-server": {
+      "command": "node",
+      "args": ["c:/mcpservers/mcp-code-analysis-server/packages/dependency-analysis-server/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "complexity-analyzer-server": {
+      "command": "node",
+      "args": ["c:/mcpservers/mcp-code-analysis-server/packages/complexity-analyzer-server/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

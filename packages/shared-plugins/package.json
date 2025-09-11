@@ -1,0 +1,47 @@
+{
+  "name": "@mcp-code-analysis/shared-plugins",
+  "version": "1.0.2",
+  "description": "Plugin architecture for extensibility in MCP Code Analysis & Quality Server",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@mcp-code-analysis/shared-types": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/jest": "^29.5.12",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.3.3",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "plugins",
+    "extensibility",
+    "plugin-architecture",
+    "shared"
+  ],
+  "author": "Chris Bunting",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cbunting99/mcp-code-analysis-server.git",
+    "directory": "packages/shared-plugins"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "static-analysis-server": {
+      "command": "npx",
+      "args": ["-y", "@mcp-code-analysis/static-analysis-server", "mcp-static-analysis-server"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "dependency-analysis-server": {
+      "command": "npx",
+      "args": ["-y", "@mcp-code-analysis/dependency-analysis-server", "mcp-dependency-analysis-server"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "complexity-analyzer-server": {
+      "command": "npx",
+      "args": ["-y", "@mcp-code-analysis/complexity-analyzer-server", "mcp-complexity-analyzer-server"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

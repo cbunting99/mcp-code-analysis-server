@@ -12,12 +12,12 @@ A suite of MCP (Model Context Protocol) servers providing code analysis, depende
 
 ## Overview
 
-This project provides four MCP servers that deliver comprehensive code quality analysis:
+This project provides three MCP servers and one intelligent prioritization library that deliver comprehensive code quality analysis:
 
 - **Static Analysis Server**: Code quality and security analysis
 - **Dependency Analysis Server**: Dependency management and analysis
 - **Complexity Analyzer Server**: Code complexity assessment
-- **Intelligent Prioritizer**: AI-powered prioritization of analysis results
+- **Intelligent Prioritizer**: AI-powered prioritization library (used by other servers)
 
 ## Features
 
@@ -40,10 +40,10 @@ This project provides four MCP servers that deliver comprehensive code quality a
 - AST-based processing
 
 ### Intelligent Prioritizer
-- AI-powered issue prioritization
-- Context-aware analysis
+- AI-powered prioritization library
+- Context-aware analysis engine
 - Learning-based recommendations
-- Impact assessment and scoring
+- Impact assessment and scoring (used internally by other servers)
 
 ## Quick Start
 
@@ -96,13 +96,6 @@ After building, add the following to your MCP client's configuration file (usual
       "env": {
         "NODE_ENV": "development"
       }
-    },
-    "intelligent-prioritizer": {
-      "command": "node",
-      "args": ["/path/to/mcp-code-analysis-server/packages/intelligent-prioritizer/dist/index.js"],
-      "env": {
-        "NODE_ENV": "development"
-      }
     }
   }
 }
@@ -133,9 +126,6 @@ npm start
 
 cd ../complexity-analyzer-server
 npm start
-
-cd ../intelligent-prioritizer
-npm start
 ```
 
 ### Usage
@@ -145,7 +135,7 @@ Once configured, the MCP servers will be automatically available in your MCP cli
 - **Static Analysis Server**: Code quality analysis, security checks, best practices validation
 - **Dependency Analysis Server**: Package dependency analysis, compatibility checking, security scanning
 - **Complexity Analyzer Server**: Code complexity measurement, maintainability assessment
-- **Intelligent Prioritizer**: AI-powered prioritization of analysis results
+- **Intelligent Prioritizer**: AI-powered prioritization library (integrated into other servers)
 
 ## Development
 
@@ -192,7 +182,7 @@ mcp-code-analysis-server/
 │   │   ├── dist/
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   ├── intelligent-prioritizer/         # AI prioritization
+│   ├── intelligent-prioritizer/         # AI prioritization library
 │   │   ├── src/
 │   │   ├── dist/
 │   │   ├── package.json
@@ -211,35 +201,8 @@ The project uses a monorepo structure with shared packages:
 
 - **Shared Packages**: Common utilities, types, and configurations
 - **Server Packages**: Individual MCP servers with specific functionality
+- **Library Packages**: Reusable libraries (e.g., intelligent-prioritizer)
 - **Analysis Packages**: Specialized analysis components
-
-## Publishing
-
-To publish the package to npm (when ready for release):
-
-```bash
-# Build all packages
-npm run build
-
-# Publish to npm (make sure you're logged in)
-npm publish --workspaces
-```
-
-Or publish individual packages:
-
-```bash
-cd packages/static-analysis-server
-npm publish
-
-cd ../dependency-analysis-server
-npm publish
-
-cd ../complexity-analyzer-server
-npm publish
-
-cd ../intelligent-prioritizer
-npm publish
-```
 │   │   └── src/
 │   ├── intelligent-prioritizer/
 │   │   ├── src/

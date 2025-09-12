@@ -10,6 +10,7 @@ import {
     ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
+import { zodToJsonSchema } from 'zod-to-json-schema';
 import { DependencyAnalyzer } from './services/DependencyAnalyzer.js';
 import { DependencyGraphBuilder } from './services/DependencyGraphBuilder.js';
 import { PackageManagerDetector } from './services/PackageManagerDetector.js';
@@ -80,27 +81,27 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: 'analyze_dependencies',
         description: 'Analyze project dependencies and generate comprehensive report',
-        inputSchema: AnalyzeDependenciesSchema,
+        inputSchema: zodToJsonSchema(AnalyzeDependenciesSchema),
       },
       {
         name: 'check_updates',
         description: 'Check for available updates for project dependencies',
-        inputSchema: CheckUpdatesSchema,
+        inputSchema: zodToJsonSchema(CheckUpdatesSchema),
       },
       {
         name: 'find_conflicts',
         description: 'Find version conflicts in project dependencies',
-        inputSchema: FindConflictsSchema,
+        inputSchema: zodToJsonSchema(FindConflictsSchema),
       },
       {
         name: 'suggest_alternatives',
         description: 'Suggest alternative packages for a given package',
-        inputSchema: SuggestAlternativesSchema,
+        inputSchema: zodToJsonSchema(SuggestAlternativesSchema),
       },
       {
         name: 'security_audit',
         description: 'Perform security audit of project dependencies',
-        inputSchema: SecurityAuditSchema,
+        inputSchema: zodToJsonSchema(SecurityAuditSchema),
       },
     ],
   };
